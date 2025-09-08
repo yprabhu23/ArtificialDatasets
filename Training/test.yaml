@@ -1,0 +1,7 @@
+path: /home/frank/Documents/ArtificialDatasets/first_test_dataset
+train: images/train
+val: images/val
+test: images/test
+task: detect
+names:
+  0: sports ball

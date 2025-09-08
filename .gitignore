@@ -416,3 +416,11 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+
+
+
+
+out_vis
+_palletjack_data
+first_test_dataset
