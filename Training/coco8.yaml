@@ -1,4 +1,4 @@
-path: /home/frank/Documents/ArtificialDatasets/first_test_dataset
+path: /home/frank/Documents/ArtificialDatasets/all_boxes_yolo_dataset_with_split
 train: images/train
 val: images/val
 test: images/test

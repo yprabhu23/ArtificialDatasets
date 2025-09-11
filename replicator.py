@@ -45,7 +45,10 @@ simulation_app = SimulationApp(launch_config=CONFIG)
 
 
 ## This is the path which has the background scene in which objects will be added.
-ENV_URL = "/Isaac/Environments/Simple_Warehouse/warehouse.usd"
+
+# ENV_URL = "/Isaac/Environments/Simple_Room/simple_room.usd" 
+ENV_URL = "/Isaac/Environments/Simple_Warehouse/warehouse.usd" 
+#Simple_Room/simple_room.usd"
 
 import carb
 import omni
@@ -240,7 +243,7 @@ def full_textures_list():
 
 
 def add_palletjacks():
-    rep_obj_list = [rep.create.from_usd(palletjack_path, semantics=[("class", "palletjack")], count=2) for palletjack_path in PALLETJACKS]
+    rep_obj_list = [rep.create.from_usd(palletjack_path, semantics=[("class", "baseball")], count=2) for palletjack_path in PALLETJACKS]
     rep_palletjack_group = rep.create.group(rep_obj_list)
     return rep_palletjack_group
 
@@ -288,7 +291,7 @@ def main():
     rep_distractor_group = add_distractors(distractor_type=args.distractors)
 
     # We only need labels for the palletjack objects
-    update_semantics(stage=stage, keep_semantics=["palletjack"])
+    update_semantics(stage=stage, keep_semantics=["baseball"])
 
     # Create camera with Replicator API for gathering data
     cam = rep.create.camera(clipping_range=(0.1, 1000000))
@@ -307,7 +310,7 @@ def main():
 
         # Randomize the pose of all the added palletjacks
         with rep_palletjack_group:
-            rep.modify.pose(position=rep.distribution.uniform((-6, -6, 0), (6, 12, 0)),
+            rep.modify.pose(position=rep.distribution.uniform((-6, -6, 0), (6, 12, 3)),
                             rotation=rep.distribution.uniform((0, 0, 0), (0, 0, 360)),
                             scale=rep.distribution.uniform(0.3,1))# replaced from 0.1
 
@@ -356,7 +359,7 @@ def main():
 
     # use writer for bounding boxes, rgb and segmentation
     writer.initialize(output_dir=output_directory,
-                    omit_semantic_type=True,)
+                    omit_semantic_type=True,bbox_height_threshold=1)
 
 
     # attach camera render products to wrieter so that data is outputted
